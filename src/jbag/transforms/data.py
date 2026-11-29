@@ -83,7 +83,7 @@ class Convert3DTo2D(Transform):
 
     def _call_fun(self, data):
         for key in self.keys:
-            shape_key = f'orig_shape_{key}'
+            shape_key = f'_orig_shape_{key}'
             if shape_key in data:
                 raise KeyError(f"{shape_key} already exists.")
 
@@ -99,7 +99,7 @@ class Convert2DTo3D(Transform):
 
     def _call_fun(self, data):
         for key in self.keys:
-            shape_key = f'orig_shape_{key}'
+            shape_key = f'_orig_shape_{key}'
             if not shape_key in data:
                 raise KeyError(f"{shape_key} does not exist.")
             orig_shape = data.pop(shape_key)
