@@ -1,3 +1,4 @@
+import copy
 import os
 import re
 import tomllib
@@ -28,6 +29,12 @@ class Config(Mapping[str, Any]):
 
     def __repr__(self):
         return f'Config({self._data!r})'
+
+    def __deepcopy__(self, memo):
+        copied = type(self).__new__(type(self))
+        memo[id(self)] = copied
+        copied.__dict__ = copy.deepcopy(self.__dict__, memo)
+        return copied
 
     def __str__(self):
         return f'Config keys: {", ".join(self._data.keys())}'
