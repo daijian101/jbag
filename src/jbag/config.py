@@ -21,6 +21,16 @@ class Config(Mapping[str, Any]):
             return self._get_value(item)
         raise AttributeError(f'{item} not found.')
 
+    def __setattr__(self, key: str, value: Any):
+        if key.startswith('_'):
+            super().__setattr__(key, value)
+            return
+
+        if isinstance(value, Config):
+            value = value._data
+        self._data[key] = value
+        self._cache.clear()
+
     def __iter__(self):
         return iter(self._data)
 
